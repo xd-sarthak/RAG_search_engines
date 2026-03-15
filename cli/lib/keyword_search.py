@@ -1,5 +1,8 @@
 from lib.search_utils import load_movies, load_stopwords
 import string
+from nltk.stem import PorterStemmer
+
+stemmer = PorterStemmer()
 
 def clean_text(text):
     text = text.lower()
@@ -15,6 +18,7 @@ def tokenize(text):
     for word in text.split():
         if word and word not in stopwords:
             #print(word)
+            word = stemmer.stem(word)
             tokens.append(word)
     return tokens
 
